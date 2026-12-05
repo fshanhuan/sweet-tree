@@ -30,7 +30,7 @@ await initializeJson(resolve(dataDir, 'preferences.json'), {
 await initializeJson(resolve(dataDir, 'feedback.json'), []);
 await initializeJson(resolve(dataDir, 'history.json'), { recommended: [], items: [], recommendationMeta: [], deliveries: [] });
 await initializeJson(resolve(dataDir, 'manual-candidates.json'), []);
-await initializeJson(resolve(dataDir, 'schedule.json'), { enabled: true, time: '09:30', timezone: 'Asia/Shanghai' });
+await initializeJson(resolve(dataDir, 'schedule.json'), { enabled: true, time: '21:00', timezone: 'Asia/Shanghai' });
 await initializeJson(resolve(dataDir, 'branch-hypotheses.json'), []);
 await initializeJson(resolve(dataDir, 'platform-library.json'), { observedAt: null, scope: 'empty', platforms: [], items: [] });
 

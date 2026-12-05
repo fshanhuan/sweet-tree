@@ -31,7 +31,7 @@ function renderStatus(){
   $('#connection-summary').textContent=connected===2?'两个平台已连接':connected===1?'一个平台已连接':'平台待连接';
   const notice=$('#notice');notice.replaceChildren();
   let message=state.lastError||(!state.keyConfigured?'尚未读取到 DeepSeek 密钥，请检查本机设置。':state.generating?(state.progress?.stage||'正在发现新的内容')+(state.progress?.total?' · '+state.progress.current+' / '+state.progress.total:'')+'，你可以继续浏览。':digest?.pipelineVersion<6?'界面与筛选规则已更新。重新筛选后，可查看本轮的质量判断和新分支。':'');
-  if(!message&&state.remote)message=state.cloud?'云端简报已保存，电脑关机后也能阅读。你的反馈已保存在网站，下次生成时会参考。':'手机阅读已连接。每日09:30开始准备，完成后会在这里更新；反馈会同步回你的兴趣。';
+  if(!message&&state.remote)message=state.cloud?'云端简报已保存，电脑关机后也能阅读。你的反馈已保存在网站，下次生成时会参考。':'手机阅读已连接。每日21:00开始准备，完成后会在这里更新；反馈会同步回你的兴趣。';
   if(!message&&state.cloudStatus?.status==='retry_pending')message='简报已保存在本机，上传暂未完成，会自动重试；手机仍能阅读上次成功上传的内容。';
   if(!message&&state.cloudStatus?.status==='published')message=state.cloudStatus.date+' 的简报已上传到固定手机网址，电脑关机后也能阅读。';
   if(message)notice.append(document.createTextNode(message));notice.className='notice'+(message?' visible':'')+(state.lastError?' error':'');
@@ -180,7 +180,7 @@ for(const [prefix,api] of [['bilibili','bilibili'],['xhs','xiaohongshu']]){
   $('#'+prefix+'-login').addEventListener('click',async()=>{const button=$('#'+prefix+'-login');button.disabled=true;$('#'+prefix+'-status').textContent='正在准备扫码连接…';try{await post(api+'/login',{});await load();}catch(error){toast(error.message);button.disabled=false;}});
   $('#'+prefix+'-check').addEventListener('click',async()=>{const button=$('#'+prefix+'-check');button.disabled=true;try{const result=await post(api+'/check',{});toast(result.message);await load();}catch(error){toast(error.message);button.disabled=false;}});
 }
-$('#schedule').addEventListener('change',async event=>{try{await post('schedule',{enabled:event.target.checked});toast(event.target.checked?'每日09:30更新，需保持服务运行。':'已暂停每日更新。');await load();}catch(error){toast(error.message);await load();}});
+$('#schedule').addEventListener('change',async event=>{try{await post('schedule',{enabled:event.target.checked});toast(event.target.checked?'每日21:00更新，需保持服务运行。':'已暂停每日更新。');await load();}catch(error){toast(error.message);await load();}});
 $('#interest-form').addEventListener('submit',async event=>{event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;try{await post('interest',{topic:$('#topic').value});$('#topic').value='';toast('已种下一个新兴趣。');await load();}catch(error){toast(error.message);}finally{button.disabled=false;}});
 $('#import-form').addEventListener('submit',async event=>{event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;const data=Object.fromEntries(new FormData(event.target));data.topics=data.topics.split(/[,，]/).map(topic=>topic.trim()).filter(Boolean);try{await post('import',data);event.target.reset();toast('已加入候选池，推荐前会读取实际内容。');await load();}catch(error){toast(error.message);}finally{button.disabled=false;}});
 const navigation=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting)document.querySelectorAll('.sidebar nav a,.mobile-nav a').forEach(anchor=>anchor.classList.toggle('active',anchor.getAttribute('href')==='#'+entry.target.id));},{rootMargin:'-15% 0px -55% 0px'});for(const id of ['today','interests','evaluation','sources'])navigation.observe($('#'+id));

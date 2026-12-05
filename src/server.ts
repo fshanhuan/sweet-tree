@@ -144,7 +144,9 @@ const server = createServer(async (request, response) => {
           await writeJson(`${root}/data/preferences.json`, preferences);
         } else if (url.pathname === "/api/schedule") {
           if (typeof data.enabled !== "boolean") throw new Error("无效的定时设置");
-          await writeJson(`${root}/data/schedule.json`, { enabled: data.enabled, time: "09:30", timezone: "Asia/Shanghai" });
+          const schedule:{time?:string;timezone?:string}=await readJson<{time?:string;timezone?:string}>(`${root}/data/schedule.json`).catch(()=>({}));
+          const time=typeof schedule.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(schedule.time)?schedule.time:'21:00';
+          await writeJson(`${root}/data/schedule.json`, { enabled: data.enabled, time, timezone: "Asia/Shanghai" });
         } else throw new Error("未知请求");
       };
       const job = mutations.then(change); mutations = job.catch(() => {}); await job;
@@ -166,4 +168,4 @@ const scheduler = setInterval(async () => {
 }, 60_000);
 
 server.on("close", () => {clearInterval(scheduler);void closeBilibili();});
-server.listen(port, "127.0.0.1", () => console.log(`每日精选：http://127.0.0.1:${port}（仅本机；每日09:30按上海时区，需服务持续运行）`));
+server.listen(port, "127.0.0.1", () => console.log(`每日精选：http://127.0.0.1:${port}（仅本机；每日21:00按上海时区，需服务持续运行）`));
