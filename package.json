@@ -1,0 +1,33 @@
+{
+  "name": "sweet-tree",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/init.mjs",
+    "start": "node --experimental-strip-types src/main.ts",
+    "web": "node --experimental-strip-types src/server.ts",
+    "cloud:login": "node --experimental-strip-types src/cloud-setup.ts login",
+    "cloud:deploy": "node --experimental-strip-types src/cloud-setup.ts deploy",
+    "cloud:publish": "node --experimental-strip-types src/cloud-setup.ts publish",
+    "check": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test src/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/jsdom": "30.0.0",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "wrangler": "4.171.0"
+  },
+  "dependencies": {
+    "@earendil-works/pi-ai": "1.7.0",
+    "@earendil-works/pi-coding-agent": "1.7.0",
+    "@modelcontextprotocol/sdk": "1.30.0",
+    "@mozilla/readability": "0.6.0",
+    "@xzxzzx/bilibili-mcp": "1.14.7",
+    "fast-xml-parser": "5.3.4",
+    "jsdom": "31.0.1",
+    "qrcode-generator": "2.0.4",
+    "undici": "8.12.4"
+  }
+}

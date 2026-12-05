@@ -1,0 +1,266 @@
+[
+  {
+    "name": "爱范儿",
+    "url": "https://www.ifanr.com/feed",
+    "language": "zh-CN",
+    "topics": [
+      "科技",
+      "数字生活",
+      "设计"
+    ],
+    "group": "科技与数字生活"
+  },
+  {
+    "name": "Solidot",
+    "url": "https://www.solidot.org/index.rss",
+    "language": "zh-CN",
+    "topics": [
+      "科技",
+      "科学",
+      "开源"
+    ],
+    "group": "科学与视野"
+  },
+  {
+    "name": "阮一峰科技爱好者周刊",
+    "url": "https://www.ruanyifeng.com/blog/atom.xml",
+    "language": "zh-CN",
+    "topics": [
+      "技术",
+      "学习",
+      "工具",
+      "创作"
+    ],
+    "group": "科技与数字生活"
+  },
+  {
+    "name": "Hacker News",
+    "url": "https://hnrss.org/frontpage",
+    "language": "en",
+    "topics": [
+      "software",
+      "AI",
+      "engineering"
+    ],
+    "group": "科技与数字生活"
+  },
+  {
+    "name": "Hugging Face Blog",
+    "url": "https://huggingface.co/blog/feed.xml",
+    "language": "en",
+    "topics": [
+      "AI",
+      "edge AI",
+      "machine learning"
+    ],
+    "group": "科技与数字生活",
+    "technical": true
+  },
+  {
+    "name": "Raspberry Pi",
+    "url": "https://www.raspberrypi.com/news/feed/",
+    "language": "en",
+    "topics": [
+      "hardware",
+      "engineering",
+      "making"
+    ],
+    "group": "科技与数字生活",
+    "technical": true
+  },
+  {
+    "name": "少数派",
+    "url": "https://sspai.com/feed",
+    "language": "zh-CN",
+    "topics": [
+      "数字生活",
+      "工作方法",
+      "设计"
+    ],
+    "group": "科技与数字生活",
+    "fallbacks": [
+      {
+        "url": "https://newsnow.busiyi.world/api/s?id=sspai",
+        "format": "newsnow"
+      }
+    ]
+  },
+  {
+    "name": "Quanta Magazine",
+    "url": "https://www.quantamagazine.org/feed/",
+    "language": "en",
+    "topics": [
+      "science",
+      "mathematics",
+      "understanding"
+    ],
+    "group": "科学与视野"
+  },
+  {
+    "name": "Our World in Data",
+    "url": "https://ourworldindata.org/atom.xml",
+    "language": "en",
+    "topics": [
+      "society",
+      "data",
+      "world"
+    ],
+    "group": "科学与视野"
+  },
+  {
+    "name": "PIXLS.US",
+    "url": "https://pixls.us/blog/feed.xml",
+    "language": "en",
+    "topics": [
+      "摄影",
+      "调色",
+      "影像处理",
+      "色彩科学"
+    ],
+    "group": "摄影"
+  },
+  {
+    "name": "Ableton Blog",
+    "url": "https://www.ableton.com/en/blog/feeds/latest/",
+    "language": "en",
+    "topics": [
+      "音乐创作",
+      "和弦编排",
+      "声音设计"
+    ],
+    "group": "音乐"
+  },
+  {
+    "name": "IT之家",
+    "url": "https://www.ithome.com/rss/",
+    "language": "zh-CN",
+    "topics": [
+      "科技",
+      "硬件",
+      "消息"
+    ],
+    "group": "科技与数字生活",
+    "fallbacks": [
+      {
+        "url": "https://newsnow.busiyi.world/api/s?id=ithome",
+        "format": "newsnow"
+      }
+    ]
+  },
+  {
+    "name": "极客公园",
+    "url": "https://www.geekpark.net/rss",
+    "language": "zh-CN",
+    "topics": [
+      "科技",
+      "设计",
+      "创作"
+    ],
+    "group": "科技与数字生活"
+  },
+  {
+    "name": "Midifan 音乐文章",
+    "url": "https://www.midifan.com/rss-article.htm",
+    "language": "zh-CN",
+    "topics": [
+      "音乐创作",
+      "混音",
+      "声音设计"
+    ],
+    "group": "音乐",
+    "fallbacks": [
+      {
+        "url": "https://www.midifan.com/rss-news.htm",
+        "format": "rss"
+      }
+    ]
+  },
+  {
+    "name": "小众软件",
+    "url": "https://www.appinn.com/feed/",
+    "language": "zh-CN",
+    "topics": [
+      "创作工具",
+      "工作方法",
+      "开源"
+    ],
+    "group": "科技与数字生活"
+  },
+  {
+    "name": "优设 · 视觉与创作",
+    "url": "https://www.uisdc.com/",
+    "language": "zh-CN",
+    "topics": [
+      "视觉表达",
+      "设计",
+      "创作"
+    ],
+    "group": "设计",
+    "format": "html",
+    "selector": "h2 a, h3 a"
+  },
+  {
+    "name": "Cloudflare Engineering",
+    "url": "https://blog.cloudflare.com/rss/",
+    "topics": [
+      "网络",
+      "软件架构",
+      "安全",
+      "AI工程"
+    ],
+    "language": "en",
+    "group": "工程与技术",
+    "technical": true
+  },
+  {
+    "name": "GitHub Engineering",
+    "url": "https://github.blog/engineering/feed/",
+    "topics": [
+      "软件工程",
+      "开发工具",
+      "系统架构"
+    ],
+    "language": "en",
+    "group": "工程与技术",
+    "technical": true
+  },
+  {
+    "name": "Julia Evans",
+    "url": "https://jvns.ca/atom.xml",
+    "topics": [
+      "Linux",
+      "编程",
+      "数据库",
+      "调试"
+    ],
+    "language": "en",
+    "group": "工程与技术",
+    "technical": true
+  },
+  {
+    "name": "Interrupt · Embedded",
+    "url": "https://interrupt.memfault.com/feed.xml",
+    "topics": [
+      "嵌入式",
+      "固件",
+      "实时系统",
+      "调试"
+    ],
+    "language": "en",
+    "group": "工程与技术",
+    "technical": true
+  },
+  {
+    "name": "Simon Willison",
+    "url": "https://simonwillison.net/atom/everything/",
+    "topics": [
+      "AI工程",
+      "Python",
+      "数据库",
+      "开发工具"
+    ],
+    "language": "en",
+    "group": "工程与技术",
+    "technical": true
+  }
+]

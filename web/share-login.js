@@ -1,0 +1,4 @@
+const form=document.querySelector('#access-form'),input=document.querySelector('#access-key'),status=document.querySelector('#access-status');
+async function open(value){const button=form.querySelector('button');button.disabled=true;status.textContent='正在打开你的阅读空间…';try{const response=await fetch('/api/share/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:value})});const result=await response.json();if(!response.ok)throw new Error(result.error||'暂时无法打开');location.reload();}catch(error){status.textContent=error.message;button.disabled=false;}}
+function consumeLink(){const key=new URLSearchParams(location.hash.slice(1)).get('open');if(key){history.replaceState(null,'',location.pathname);void open(key);}}
+form.addEventListener('submit',event=>{event.preventDefault();void open(input.value.trim());});window.addEventListener('hashchange',consumeLink);consumeLink();
