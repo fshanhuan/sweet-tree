@@ -20,6 +20,7 @@ import {normalizeReasonCodes} from './feedback-policy.ts';
 import {deliveryHistory} from './delivery-store.ts';
 import {weeklyEvaluation} from './evaluation.ts';
 import {enrichEditorial,editorialBalance} from './editorial.ts';
+import {normalizeSchedule,scheduleDue,type Schedule} from './schedule.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const port = Number(process.env.DAILY_AGENT_PORT || "4783");
@@ -144,9 +145,8 @@ const server = createServer(async (request, response) => {
           await writeJson(`${root}/data/preferences.json`, preferences);
         } else if (url.pathname === "/api/schedule") {
           if (typeof data.enabled !== "boolean") throw new Error("无效的定时设置");
-          const schedule:{time?:string;timezone?:string}=await readJson<{time?:string;timezone?:string}>(`${root}/data/schedule.json`).catch(()=>({}));
-          const time=typeof schedule.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(schedule.time)?schedule.time:'21:00';
-          await writeJson(`${root}/data/schedule.json`, { enabled: data.enabled, time, timezone: "Asia/Shanghai" });
+          const schedule=normalizeSchedule(await readJson<Partial<Schedule>>(`${root}/data/schedule.json`).catch(()=>({})));
+          await writeJson(`${root}/data/schedule.json`, { ...schedule, enabled: data.enabled });
         } else throw new Error("未知请求");
       };
       const job = mutations.then(change); mutations = job.catch(() => {}); await job;
@@ -161,11 +161,10 @@ const scheduler = setInterval(async () => {
   if(Date.now()-lastCloudAttempt>=300_000){lastCloudAttempt=Date.now();const sync=mutations.then(()=>syncAndPublishCloud(root));mutations=sync.catch(()=>{});await sync.catch(()=>{});}
   if (Date.now() - lastAttempt < 3_600_000) return;
   try {
-    const schedule = await readJson<{ enabled: boolean; time: string }>(`${root}/data/schedule.json`);
-    const clock = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
-    if (schedule.enabled && clock >= schedule.time && (await latestDigest(root))?.date !== localDate()) beginGeneration(false);
+    const schedule = normalizeSchedule(await readJson<Partial<Schedule>>(`${root}/data/schedule.json`));
+    if (scheduleDue(schedule, await latestDigest(root))) beginGeneration(false);
   } catch { console.error("定时检查失败，请检查本地配置"); }
 }, 60_000);
 
 server.on("close", () => {clearInterval(scheduler);void closeBilibili();});
-server.listen(port, "127.0.0.1", () => console.log(`每日精选：http://127.0.0.1:${port}（仅本机；每日21:00按上海时区，需服务持续运行）`));
+server.listen(port, "127.0.0.1", () => console.log(`精选阅读：http://127.0.0.1:${port}（仅本机；每3天21:00按上海时区，需服务持续运行）`));
